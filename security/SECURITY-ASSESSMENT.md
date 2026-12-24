@@ -58,16 +58,31 @@ Note: NetworkPolicy enforcement depends on CNI support and has not been independ
 
 Note: Grafana SMTP delivery has not been verified.
 
-## 8. Known Limitations
-- Worker job processing is a demonstration implementation; RabbitMQ integration is not completed.
-- PostgreSQL integration is not completed.
-- NetworkPolicy enforcement is not verified with the current Kind CNI.
-- Grafana local assessment credentials must be replaced with managed secrets for production.
-- CI/CD pipeline and production-grade secret management require further implementation.
+## 8. Data Services
+- PostgreSQL deployed through Bitnami Helm chart 18.12.34.
+- Database `assessmentdb` and application user `assessment` created.
+- Authenticated PostgreSQL connection test completed successfully.
+- RabbitMQ deployed through Bitnami Helm chart 16.0.14.
+- RabbitMQ health check passed using `rabbitmq-diagnostics -q ping`.
+- Both services are Running and have 1Gi persistent volume claims in Bound state.
+- Credentials are stored in Kubernetes Secrets.
 
-## 9. Production Recommendations
-- Integrate RabbitMQ and PostgreSQL with authentication and TLS.
+Image caveat: RabbitMQ uses the `bitnamilegacy/rabbitmq:4.1.3-debian-12-r1` image because the original Bitnami image was unavailable. The chart reports that substituted legacy images may have limited support and security updates. Production deployment should use a supported, maintained and pinned image.
+
+## 9. Known Limitations
+- Worker job processing is a demonstration implementation; application-to-RabbitMQ integration is pending.
+- Application-to-PostgreSQL integration is pending; PostgreSQL deployment and connection testing are complete.
+- NetworkPolicy enforcement is not independently verified with the current Kind CNI.
+- Grafana SMTP alert delivery has not been verified.
+- Grafana local assessment credentials must be replaced with managed secrets for production.
+- Kubernetes Secret encryption at rest has not been configured or verified.
+- Centralized log aggregation is not configured.
+
+## 10. Production Recommendations
+- Integrate Worker with RabbitMQ and the application with PostgreSQL using authenticated connections and TLS.
+- Replace legacy RabbitMQ image with a supported, maintained image and pin image versions.
+- Verify PostgreSQL authentication configuration and use supported, pinned production images.
 - Enforce NetworkPolicies using a compatible CNI.
-- Use external secret management and encryption at rest.
-- Add automated CI/CD security gates.
-- Configure centralized logging, alert delivery and backup policies.
+- Use external secret management and enable Kubernetes encryption at rest.
+- Configure centralized logging, alert delivery and database/message-queue backup policies.
+- Retain CI/CD Helm lint and Trivy security checks; extend with image scanning and deployment gates.

@@ -20,3 +20,31 @@ auth-service         	auth-service  	1       	2026-12-24 08:11:53.780885957 +000
 cert-manager         	cert-manager  	1       	2026-12-23 07:32:07.342850516 +0000 UTC	deployed	cert-manager-v1.22.0        	v1.22.0    
 kube-prometheus-stack	monitoring    	1       	2026-12-24 05:50:39.901162381 +0000 UTC	deployed	kube-prometheus-stack-96.9.4	v0.96.0    
 worker-service       	worker-service	1       	2026-12-24 08:07:35.563503785 +0000 UTC	deployed	worker-service-0.1.0        	1.0.0      
+
+=== Data Services Deployment Evidence ===
+NAME           READY   STATUS    RESTARTS
+postgresql-0   1/1     Running   0
+rabbitmq-0     1/1     Running   0
+
+=== Data Services Persistent Volume Claims ===
+NAME                 STATUS   CAPACITY   ACCESS MODES   STORAGECLASS
+data-postgresql-0    Bound    1Gi        RWO            standard
+data-rabbitmq-0      Bound    1Gi        RWO            standard
+
+=== Data Services Helm Releases ===
+NAME        NAMESPACE       REVISION   STATUS
+postgresql  data-services   1          deployed
+rabbitmq    data-services   3          deployed
+
+RabbitMQ health check: rabbitmq-diagnostics -q ping
+Result: Ping succeeded
+
+PostgreSQL authenticated connection test:
+Database: assessmentdb
+User: assessment
+Result: Successful
+
+Limitations:
+- Worker-to-RabbitMQ integration pending.
+- Application-to-PostgreSQL integration pending.
+- NetworkPolicy enforcement not independently verified.
