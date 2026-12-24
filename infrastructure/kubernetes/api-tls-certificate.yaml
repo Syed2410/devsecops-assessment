@@ -1,0 +1,13 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: api-service-tls
+  namespace: api-service
+spec:
+  secretName: api-service-tls
+  issuerRef:
+    name: devsecops-local-ca-issuer
+    kind: ClusterIssuer
+    group: cert-manager.io
+  dnsNames:
+    - api.devsecops.local

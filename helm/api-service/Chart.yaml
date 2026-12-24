@@ -1,0 +1,7 @@
+
+apiVersion: v2
+name: api-service
+description: Secure Helm chart for DevSecOps API Service
+type: application
+version: 0.1.0
+appVersion: "1.0.5"

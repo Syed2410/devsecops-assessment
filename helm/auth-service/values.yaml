@@ -1,0 +1,26 @@
+replicaCount: 1
+
+image:
+  repository: devsecops-auth-service
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8000
+
+serviceAccount:
+  create: true
+  name: auth-service-sa
+
+secret:
+  name: auth-service-auth
+  key: AUTH_API_KEY
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi

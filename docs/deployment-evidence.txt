@@ -1,0 +1,22 @@
+=== Kubernetes Nodes ===
+NAME                            STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION                             CONTAINER-RUNTIME
+devsecops-local-control-plane   Ready    control-plane   24h   v1.37.0   172.19.0.2    <none>        Debian GNU/Linux 13 (trixie)   6.6.87.2-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+devsecops-local-worker          Ready    <none>          24h   v1.37.0   172.19.0.3    <none>        Debian GNU/Linux 13 (trixie)   6.6.87.2-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+devsecops-local-worker2         Ready    <none>          24h   v1.37.0   172.19.0.4    <none>        Debian GNU/Linux 13 (trixie)   6.6.87.2-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+
+=== All Application Pods ===
+NAME                           READY   STATUS    RESTARTS       AGE
+api-service-6d7c6bc6c4-kwt58   1/1     Running   2 (143m ago)   21h
+api-service-6d7c6bc6c4-tt52v   1/1     Running   2 (143m ago)   21h
+NAME                              READY   STATUS    RESTARTS   AGE
+worker-service-65b47f8bf6-k5kbj   1/1     Running   0          5m33s
+NAME                            READY   STATUS    RESTARTS   AGE
+auth-service-645d5d7588-vmgkt   1/1     Running   0          74s
+
+=== Helm Releases ===
+NAME                 	NAMESPACE     	REVISION	UPDATED                                	STATUS  	CHART                       	APP VERSION
+api-service          	api-service   	2       	2026-12-23 10:55:22.266076375 +0000 UTC	deployed	api-service-0.1.0           	1.0.5      
+auth-service         	auth-service  	1       	2026-12-24 08:11:53.780885957 +0000 UTC	deployed	auth-service-0.1.0          	1.0.0      
+cert-manager         	cert-manager  	1       	2026-12-23 07:32:07.342850516 +0000 UTC	deployed	cert-manager-v1.22.0        	v1.22.0    
+kube-prometheus-stack	monitoring    	1       	2026-12-24 05:50:39.901162381 +0000 UTC	deployed	kube-prometheus-stack-96.9.4	v0.96.0    
+worker-service       	worker-service	1       	2026-12-24 08:07:35.563503785 +0000 UTC	deployed	worker-service-0.1.0        	1.0.0      

@@ -1,0 +1,53 @@
+
+replicaCount: 2
+
+image:
+  repository: devsecops-api-service
+  tag: "1.0.5"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8000
+  targetPort: 8000
+
+serviceAccount:
+  create: true
+  name: api-service-sa
+
+containerPort: 8000
+
+securityContext:
+  runAsNonRoot: true
+  runAsUser: 101
+  runAsGroup: 102
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop:
+      - ALL
+
+podSecurityContext:
+  seccompProfile:
+    type: RuntimeDefault
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
+
+probes:
+  liveness:
+    path: /health
+    initialDelaySeconds: 10
+    periodSeconds: 15
+  readiness:
+    path: /ready
+    initialDelaySeconds: 5
+    periodSeconds: 10
+
+tmpVolume:
+  sizeLimit: 16Mi

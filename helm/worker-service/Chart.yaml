@@ -1,0 +1,6 @@
+apiVersion: v2
+name: worker-service
+description: DevSecOps Worker Service Helm Chart
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

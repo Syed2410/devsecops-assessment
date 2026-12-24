@@ -1,0 +1,40 @@
+replicaCount: 1
+
+image:
+  repository: devsecops-worker-service
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8000
+
+serviceAccount:
+  create: true
+  name: worker-service-sa
+
+securityContext:
+  runAsNonRoot: true
+  runAsUser: 101
+  runAsGroup: 102
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop:
+      - ALL
+  seccompProfile:
+    type: RuntimeDefault
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
+
+probes:
+  liveness:
+    path: /health
+  readiness:
+    path: /ready
